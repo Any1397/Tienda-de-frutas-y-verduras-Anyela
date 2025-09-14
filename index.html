@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda Online - Frutas y Verduras (Prototipo)</title>
+  <meta name="description" content="Prototipo de tienda online de frutas y verduras - proyecto académico" />
+  <style>
+    :root{
+      --bg:#f7f5fb;
+      --card:#ffffff;
+      --accent:#7c3aed; /* purple */
+      --accent-light:#a78bfa; /* lilac */
+      --muted:#6b7280;
+      --success:#10b981;
+      --shadow: 0 6px 18px rgba(124,58,237,0.08);
+      --radius:12px;
+      --glass: rgba(255,255,255,0.6);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg),#fff);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;justify-content:center;padding:32px;
+    }
+    .app{width:100%;max-width:var(--max-width)}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{
+      width:72px;height:72px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent-light));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:var(--shadow)
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:24px}
+
+    /* Catalog */
+    .catalog{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .section{margin-bottom:18px}
+    .section h2{font-size:16px;margin:0 0 8px 0}
+    .subsections{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .sub{background:var(--glass);padding:10px;border-radius:10px;border:1px solid rgba(124,58,237,0.06)}
+    .sub h3{font-size:14px;margin:0 0 8px}
+    .products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .product{background:white;border-radius:10px;padding:8px;border:1px solid #eef2ff;display:flex;gap:8px;align-items:center}
+    .product img{width:78px;height:78px;border-radius:8px;object-fit:cover}
+    .product .meta{flex:1}
+    .product .meta h4{margin:0;font-size:13px}
+    .product .meta p{margin:4px 0 0 0;font-size:12px;color:var(--muted)}
+    .product .controls{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+    .price{font-weight:700;color:var(--accent)}
+    .btn{background:var(--accent);color:white;padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(124,58,237,0.12)}
+
+    /* Cart */
+    .cart{background:linear-gradient(180deg,#fff, #fbfbff);padding:16px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .cart h2{margin:0 0 8px 0}
+    .cart .item{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #f1f5f9}
+    .cart .item:last-child{border-bottom:0}
+    .cart .summary{margin-top:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr}
+      .cart{order:2}
+    }
+
+    /* form styles */
+    select,input[type=number]{padding:6px;border-radius:8px;border:1px solid #e6e6f0}
+    .unit{font-size:13px}
+
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">FV</div>
+      <div>
+        <h1>Tienda Online - Frutas y Verduras</h1>
+        <p class="lead">Prototipo funcional · Anyela Navarro · Aplicaciones Multimedia - UNAD</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="catalog" aria-label="Catálogo de productos">
+
+        <!-- Section: Frutas -->
+        <div class="section" id="frutas">
+          <h2>Frutas</h2>
+          <div class="subsections">
+            <div class="sub">
+              <h3>Cítricos</h3>
+              <div class="products" data-sub="citricos"></div>
+            </div>
+            <div class="sub">
+              <h3>Tropicales</h3>
+              <div class="products" data-sub="tropicales"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Verduras -->
+        <div class="section" id="verduras">
+          <h2>Verduras</h2>
+          <div class="subsections">
+            <div class="sub">
+              <h3>De hoja</h3>
+              <div class="products" data-sub="hoja"></div>
+            </div>
+            <div class="sub">
+              <h3>De raíz</h3>
+              <div class="products" data-sub="raiz"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Tubérculos y plátanos -->
+        <div class="section" id="tuberculos">
+          <h2>Tubérculos y Plátanos</h2>
+          <div class="subsections">
+            <div class="sub">
+              <h3>Comunes</h3>
+              <div class="products" data-sub="comunes"></div>
+            </div>
+            <div class="sub">
+              <h3>Exóticos</h3>
+              <div class="products" data-sub="exoticos"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Promociones y combos -->
+        <div class="section" id="promos">
+          <h2>Promociones y combos</h2>
+          <div class="subsections">
+            <div class="sub">
+              <h3>Combos saludables</h3>
+              <div class="products" data-sub="saludables"></div>
+            </div>
+            <div class="sub">
+              <h3>Combos familiares</h3>
+              <div class="products" data-sub="familiares"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="cart" aria-label="Carrito de compras">
+        <h2>Carrito</h2>
+        <div id="cart-items" aria-live="polite"></div>
+        <div class="summary">
+          <p class="small">Seleccione la unidad preferida para visualizar precios:</p>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <label class="unit">Mostrar precios en:</label>
+            <select id="display-unit" aria-label="Unidad de visualización">
+              <option value="kg">Kilogramos (kg)</option>
+              <option value="lb">Libras (lb)</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small">Total</div>
+              <div id="total" style="font-weight:700;font-size:18px;margin-top:6px">$0 COP</div>
+            </div>
+            <button id="checkout" class="btn" disabled>Finalizar compra</button>
+          </div>
+        </div>
+
+        <footer>
+          <p class="small">Prototipo académico - No procesar pagos reales</p>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Datos del catálogo (editar según necesidades)
+    // priceKg: precio por kilogramo en COP
+    const PRODUCTS = [
+      // Cítricos
+      {id:'naranja', name:'Naranja', sub:'citricos', priceKg:4500, img:'https://via.placeholder.com/300?text=Naranja', desc:'Naranja fresca, ideal para jugos. Origen: Tolima.'},
+      {id:'limon', name:'Limón', sub:'citricos', priceKg:3800, img:'https://via.placeholder.com/300?text=Lim%C3%B3n', desc:'Limón Tahití. Útil para aderezos y bebidas.'},
+      {id:'mandarina', name:'Mandarina', sub:'citricos', priceKg:5200, img:'https://via.placeholder.com/300?text=Mandarina', desc:'Mandarina dulce, pequeña y fácil de pelar.'},
+      // Tropicales
+      {id:'mango', name:'Mango', sub:'tropicales', priceKg:6000, img:'https://via.placeholder.com/300?text=Mango', desc:'Mango de variedad ataulfo. Excelente para postres.'},
+      {id:'pina', name:'Piña', sub:'tropicales', priceKg:7000, img:'https://via.placeholder.com/300?text=Pi%C3%B1a', desc:'Piña madura y dulce. Rica en vitamina C.'},
+      {id:'papaya', name:'Papaya', sub:'tropicales', priceKg:4800, img:'https://via.placeholder.com/300?text=Papaya', desc:'Papaya de mesa, ideal para desayunos.'},
+      // De hoja
+      {id:'espinaca', name:'Espinaca', sub:'hoja', priceKg:9000, img:'https://via.placeholder.com/300?text=Espinaca', desc:'Hojas frescas, ricas en hierro.'},
+      {id:'lechuga', name:'Lechuga', sub:'hoja', priceKg:6500, img:'https://via.placeholder.com/300?text=Lechuga', desc:'Lechuga fresca para ensaladas.'},
+      {id:'acelga', name:'Acelga', sub:'hoja', priceKg:7000, img:'https://via.placeholder.com/300?text=Acelga', desc:'Acelga tierna ideal para salteados.'},
+      // De raíz
+      {id:'zanahoria', name:'Zanahoria', sub:'raiz', priceKg:3200, img:'https://via.placeholder.com/300?text=Zanahoria', desc:'Zanahoria fresca, orgánica.'},
+      {id:'papa', name:'Papa', sub:'raiz', priceKg:2800, img:'https://via.placeholder.com/300?text=Papa', desc:'Papa criolla o papa salada.'},
+      {id:'cebolla', name:'Cebolla', sub:'raiz', priceKg:3500, img:'https://via.placeholder.com/300?text=Cebolla', desc:'Cebolla larga y sabrosa.'},
+      // Comunes
+      {id:'papa-criolla', name:'Papa criolla', sub:'comunes', priceKg:3800, img:'https://via.placeholder.com/300?text=Papa+criolla', desc:'Papa criolla auténtica colombiana.'},
+      {id:'yuca', name:'Yuca', sub:'comunes', priceKg:2500, img:'https://via.placeholder.com/300?text=Yuca', desc:'Yuca fresca, ideal para fritos.'},
+      {id:'platano', name:'Plátano verde', sub:'comunes', priceKg:2400, img:'https://via.placeholder.com/300?text=Pl%C3%A1tano', desc:'Plátano para cocinar.'},
+      // Exóticos
+      {id:'arracacha', name:'Arracacha', sub:'exoticos', priceKg:9000, img:'https://via.placeholder.com/300?text=Arracacha', desc:'Raíz típica andina, sabor dulce.'},
+      {id:'malanga', name:'Malanga', sub:'exoticos', priceKg:8500, img:'https://via.placeholder.com/300?text=Malanga', desc:'Tubérculo con textura única.'},
+      {id:'batata', name:'Batata', sub:'exoticos', priceKg:4800, img:'https://via.placeholder.com/300?text=Batata', desc:'Batata dulce para hornear o asar.'},
+      // Combos saludables
+      {id:'combo-salud1', name:'Combo Saludable 1', sub:'saludables', priceKg:12000, img:'https://via.placeholder.com/300?text=Combo+1', desc:'Manzana, espinaca y zanahoria - por 1kg total.'},
+      {id:'combo-salud2', name:'Combo Saludable 2', sub:'saludables', priceKg:14000, img:'https://via.placeholder.com/300?text=Combo+2', desc:'Piña, lechuga y papaya - por 1kg total.'},
+      {id:'combo-salud3', name:'Combo Saludable 3', sub:'saludables', priceKg:10000, img:'https://via.placeholder.com/300?text=Combo+3', desc:'Mango, acelga y plátano - por 1kg total.'},
+      // Combos familiares
+      {id:'combo-fam1', name:'Combo Familiar 1', sub:'familiares', priceKg:20000, img:'https://via.placeholder.com/300?text=Fam+1', desc:'Surtido familiar variado - por 2kg total.'},
+      {id:'combo-fam2', name:'Combo Familiar 2', sub:'familiares', priceKg:18000, img:'https://via.placeholder.com/300?text=Fam+2', desc:'Pack de frutas y tubérculos - por 2kg total.'},
+      {id:'combo-fam3', name:'Combo Familiar 3', sub:'familiares', priceKg:22000, img:'https://via.placeholder.com/300?text=Fam+3', desc:'Selección premium - por 2kg total.'},
+    ];
+
+    // Estado del carrito
+    const CART = [];
+
+    // Utils
+    const lbToKg = lb => lb * 0.45359237;
+    const formatCOP = n => {
+      return '$' + n.toLocaleString('es-CO') + ' COP';
+    }
+
+    // Renderizar productos por subsección
+    function renderProducts(){
+      const containers = document.querySelectorAll('.products');
+      containers.forEach(c => c.innerHTML = '');
+      PRODUCTS.forEach(p => {
+        const container = document.querySelector(`.products[data-sub="${p.sub}"]`);
+        if(!container) return;
+        const el = document.createElement('div');
+        el.className = 'product';
+        el.innerHTML = `
+          <img src="${p.img}" alt="Imagen ${p.name}">
+          <div class="meta">
+            <h4>${p.name}</h4>
+            <p class="small">${p.desc}</p>
+            <div style="margin-top:6px" class="small">Precio por kg: <span class="price">${formatCOP(p.priceKg)}</span></div>
+          </div>
+          <div class="controls">
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" min="0" step="0.1" value="0.5" aria-label="cantidad" style="width:80px" id="qty-${p.id}">
+              <select id="unit-${p.id}" aria-label="unidad">
+                <option value="kg">kg</option>
+                <option value="lb">lb</option>
+              </select>
+            </div>
+            <button class="btn" data-add="${p.id}">Agregar</button>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      // añadir listeners botones
+      document.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const id = e.currentTarget.getAttribute('data-add');
+          const qty = parseFloat(document.getElementById(`qty-${id}`).value) || 0;
+          const unit = document.getElementById(`unit-${id}`).value;
+          addToCart(id, qty, unit);
+        });
+      });
+    }
+
+    function addToCart(id, qty, unit){
+      if(qty <= 0){ alert('Ingrese una cantidad válida'); return; }
+      const product = PRODUCTS.find(p=>p.id===id);
+      if(!product) return;
+      // Convertir a kg para almacenarlo uniformemente
+      const qtyKg = unit === 'kg' ? qty : lbToKg(qty);
+      const existing = CART.find(i=>i.id===id);
+      if(existing){ existing.qtyKg += qtyKg; }
+      else { CART.push({id:product.id,name:product.name,priceKg:product.priceKg,qtyKg:qtyKg,img:product.img}); }
+      renderCart();
+    }
+
+    function renderCart(){
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+      CART.forEach((item,idx)=>{
+        const li = document.createElement('div');
+        li.className = 'item';
+        const price = item.priceKg * item.qtyKg;
+        total += price;
+        li.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" style="width:48px;height:48px;border-radius:8px;object-fit:cover">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">${item.name}</div>
+                <div class="small">${(item.qtyKg).toFixed(2)} kg</div>
+              </div>
+              <div style="text-align:right">
+                <div class="price">${formatCOP(Math.round(price))}</div>
+                <div class="small">por ${(item.priceKg).toLocaleString('es-CO')} / kg</div>
+              </div>
+            </div>
+          </div>
+        `;
+        // remover
+        const rem = document.createElement('button');
+        rem.className = 'btn secondary';
+        rem.textContent = 'Eliminar';
+        rem.style.marginLeft='8px';
+        rem.addEventListener('click', ()=>{ CART.splice(idx,1); renderCart(); });
+        li.appendChild(rem);
+        container.appendChild(li);
+      });
+
+      // Mostrar total según unidad elegida
+      const displayUnit = document.getElementById('display-unit').value;
+      const totalDisplay = displayUnit === 'kg' ? total : total / 0.45359237;
+      const formatted = displayUnit === 'kg' ? formatCOP(Math.round(total)) : formatCOP(Math.round(totalDisplay));
+      document.getElementById('total').textContent = formatted;
+
+      // Habilitar checkout si hay items
+      const checkout = document.getElementById('checkout');
+      checkout.disabled = CART.length === 0;
+
+      // Añadir evento checkout
+      checkout.onclick = ()=>{
+        alert('Compra simulada. Total: ' + formatted + '\n\nGracias por usar el prototipo académico.');
+      }
+    }
+
+    // Cambiar visualización de unidad
+    document.getElementById('display-unit').addEventListener('change', ()=> renderCart());
+
+    // Inicializar
+    renderProducts();
+    renderCart();
+
+    // Nota: para producción real se requiere backend y pasarelas de pago
+  </script>
+</body>
+</html>
